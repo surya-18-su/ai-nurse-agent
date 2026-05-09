@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMs - Silicon Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dm.css">
+</head>
+<body class="app-page">
+    <nav class="app-navbar">
+        <div class="logo">Silicon Connect</div>
+        <div class="nav-links">
+            <a href="feed.html">Feed</a>
+            <a href="dms.html" class="active">DMs</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" id="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dm-container">
+        <aside class="dm-sidebar">
+            <div class="sidebar-header">
+                <input type="text" id="user-search" placeholder="Search user alias...">
+                <button id="search-btn">Search</button>
+            </div>
+            <div id="search-results" class="search-results hidden"></div>
+            <div id="conversation-list" class="conversation-list">
+                <!-- Conversations will be injected here -->
+                <div class="loading-state">Loading conversations...</div>
+            </div>
+        </aside>
+
+        <section class="dm-chat-window">
+            <div id="chat-header" class="chat-header hidden">
+                <h3 id="current-chat-alias">Select a conversation</h3>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="empty-state">No conversation selected.</div>
+            </div>
+
+            <div id="chat-input-area" class="chat-input-area hidden">
+                <textarea id="dm-content" placeholder="Type a message..."></textarea>
+                <button id="send-dm-btn" class="btn-primary">Send</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dms.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Silicon Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Join Silicon Connect</h2>
+            <p>Only for Silicon Students</p>
+        </div>
+
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="student-id">Silicon Student ID</label>
+                <input type="text" id="student-id" placeholder="e.g. SI-1234-5678" required>
+                <small class="form-text">Used only for verification. Never public.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">College or Personal Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a strong password" required>
+            </div>
+
+            <div id="register-error" class="error-message hidden"></div>
+
+            <button type="submit" class="btn-primary btn-block" id="register-btn">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+            <p class="back-link"><a href="index.html">&larr; Back to Home</a></p>
+        </div>
+    </div>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/alias.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
