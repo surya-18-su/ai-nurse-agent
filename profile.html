@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Silicon Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+    <nav class="app-navbar">
+        <div class="logo">Silicon Connect</div>
+        <div class="nav-links">
+            <a href="feed.html">Feed</a>
+            <a href="dms.html">DMs</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="#" id="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 600px; margin: 2rem auto;">
+        <h2>Your Profile</h2>
+        <div class="profile-card" style="background: var(--card-bg); padding: 2rem; border-radius: 8px; margin-top: 1rem;">
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Your Alias</p>
+                <h3 id="profile-alias" style="font-size: 1.5rem; color: var(--primary-color);">Loading...</h3>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Silicon ID</p>
+                <p id="profile-id">Loading...</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Account Status</p>
+                <p id="profile-status">Loading...</p>
+            </div>
+
+            <div class="reveal-section" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                <h4 style="margin-bottom: 0.5rem;">Identity Reveal</h4>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                    You can choose to permanently reveal your real identity. This is optional and cannot be undone.
+                </p>
+                <button id="reveal-btn" class="btn-primary" style="background: var(--error-color);">Reveal Identity</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const { data: userData } = await supabase
+                .from('users')
+                .select('*')
+                .eq('id', user.id)
+                .single();
+
+            if (userData) {
+                document.getElementById('profile-alias').textContent = userData.alias;
+                document.getElementById('profile-id').textContent = userData.student_id;
+                document.getElementById('profile-status').textContent = userData.is_verified ? 'Verified' : 'Pending Verification';
+
+                if (userData.is_revealed) {
+                    document.getElementById('reveal-btn').textContent = 'Identity Revealed';
+                    document.getElementById('reveal-btn').disabled = true;
+                }
+            }
+
+            document.getElementById('reveal-btn').addEventListener('click', async () => {
+                if (confirm('Are you sure you want to reveal your identity? This cannot be undone.')) {
+                    const { error } = await supabase
+                        .from('users')
+                        .update({ is_revealed: true })
+                        .eq('id', user.id);
+
+                    if (!error) {
+                        alert('Identity revealed successfully.');
+                        location.reload();
+                    } else {
+                        alert('Error revealing identity.');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

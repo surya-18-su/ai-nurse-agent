@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - Silicon Connect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feed.css">
+</head>
+<body class="app-page">
+    <nav class="app-navbar">
+        <div class="logo">Silicon Connect</div>
+        <div class="nav-links">
+            <a href="feed.html" class="active">Feed</a>
+            <a href="dms.html">DMs</a>
+            <a href="profile.html">Profile</a>
+            <a href="#" id="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="feed-container">
+        <div class="post-composer">
+            <textarea id="post-content" placeholder="What's on your mind?"></textarea>
+            <div class="composer-actions">
+                <select id="post-tag">
+                    <option value="#general">#general</option>
+                    <option value="#doubt">#doubt</option>
+                    <option value="#confession">#confession</option>
+                    <option value="#random">#random</option>
+                </select>
+                <button id="post-btn" class="btn-primary">Post Anonymously</button>
+            </div>
+            <div id="post-error" class="error-message hidden"></div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-tag="all">All</button>
+            <button class="filter-btn" data-tag="#confession">#confession</button>
+            <button class="filter-btn" data-tag="#doubt">#doubt</button>
+            <button class="filter-btn" data-tag="#general">#general</button>
+            <button class="filter-btn" data-tag="#random">#random</button>
+        </div>
+
+        <div id="feed-list" class="feed-list">
+            <!-- Posts will be injected here by JS -->
+            <div class="loading-state">Loading posts...</div>
+        </div>
+    </main>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+</html>
