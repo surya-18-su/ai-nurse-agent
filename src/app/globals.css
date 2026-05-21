@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #0C0C0F;
+  --bg-surface: #14141A;
+  --bg-elevated: #1C1C26;
+  --accent-primary: #FF5722;
+  --accent-secondary: #FFB300;
+  --text-primary: #F0EDE8;
+  --text-secondary: #8B8B9A;
+  --border: rgba(255, 255, 255, 0.06);
+  --glow: 0 0 40px rgba(255, 87, 34, 0.15);
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-void);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
